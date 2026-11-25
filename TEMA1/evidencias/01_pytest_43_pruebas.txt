@@ -1,0 +1,55 @@
+=== Suite completa de 43 pruebas automatizadas ===
+$ C:\Users\Usuario\AppData\Local\Python\pythoncore-3.15-64\python.exe -m pytest -v
+Codigo de salida: 0
+
+============================= test session starts =============================
+platform win32 -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Usuario\AppData\Local\Python\pythoncore-3.15-64\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Usuario\OneDrive\Documentos\GitHub\lenguajes-compiladores-2026-ii-equipo-compiladores\TEMA1\codigo
+collecting ... collected 43 items
+
+tests/test_fen.py::test_fen_posicion_inicial PASSED                      [  2%]
+tests/test_fen.py::test_fen_estandar_tras_1_e4 PASSED                    [  4%]
+tests/test_fen.py::test_fen_estandar_tras_1_c5 PASSED                    [  6%]
+tests/test_fen.py::test_fen_estandar_tras_2_nf3 PASSED                   [  9%]
+tests/test_fen.py::test_fen_posicion_minima_reyes PASSED                 [ 11%]
+tests/test_fen.py::test_fen_enroques_sin_letras_intermedias[Kk] PASSED   [ 13%]
+tests/test_fen.py::test_fen_enroques_sin_letras_intermedias[Kq] PASSED   [ 16%]
+tests/test_fen.py::test_fen_enroques_sin_letras_intermedias[Qq] PASSED   [ 18%]
+tests/test_fen.py::test_fen_sintacticamente_invalido[8/8/8 w - - 0 1] PASSED [ 20%]
+tests/test_fen.py::test_fen_sintacticamente_invalido[rnbqkbnr/pppppppp/44/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1] PASSED [ 23%]
+tests/test_fen.py::test_fen_sintacticamente_invalido[rnbqkbnr/pppppppp/7/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1] PASSED [ 25%]
+tests/test_fen.py::test_fen_sintacticamente_invalido[rnbqkbnr/pppppppp/8P/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1] PASSED [ 27%]
+tests/test_fen.py::test_fen_sintacticamente_invalido[rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR x KQkq - 0 1] PASSED [ 30%]
+tests/test_fen.py::test_fen_sintacticamente_invalido[rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w QK - 0 1] PASSED [ 32%]
+tests/test_fen.py::test_fen_sintacticamente_invalido[rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq e4 0 1] PASSED [ 34%]
+tests/test_fen.py::test_fen_sintacticamente_invalido[rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 0] PASSED [ 37%]
+tests/test_fen.py::test_fen_sin_rey_blanco PASSED                        [ 39%]
+tests/test_fen.py::test_fen_dos_reyes_negros PASSED                      [ 41%]
+tests/test_fen.py::test_fen_peon_en_fila_8 PASSED                        [ 44%]
+tests/test_fen.py::test_fen_peon_en_fila_1 PASSED                        [ 46%]
+tests/test_fen.py::test_fen_enroque_sin_torre PASSED                     [ 48%]
+tests/test_fen.py::test_fen_al_paso_incoherente_con_turno PASSED         [ 51%]
+tests/test_fen.py::test_fen_al_paso_sin_peon_en_cuarta PASSED            [ 53%]
+tests/test_pgn.py::test_pgn_fischer_spassky PASSED                       [ 55%]
+tests/test_pgn.py::test_pgn_variantes_anidadas PASSED                    [ 58%]
+tests/test_pgn.py::test_pgn_con_comentarios_y_nags PASSED                [ 60%]
+tests/test_pgn.py::test_pgn_con_coronacion_y_jaque PASSED                [ 62%]
+tests/test_pgn.py::test_pgn_con_enroque_largo PASSED                     [ 65%]
+tests/test_pgn.py::test_pgn_con_setup_y_fen_valido PASSED                [ 67%]
+tests/test_pgn.py::test_pgn_multiples_partidas PASSED                    [ 69%]
+tests/test_pgn.py::test_pgn_sintacticamente_invalido[1. e4 (1. d4 d5 1-0] PASSED [ 72%]
+tests/test_pgn.py::test_pgn_sintacticamente_invalido[1. e4 1. d4) 1-0] PASSED [ 74%]
+tests/test_pgn.py::test_pgn_sintacticamente_invalido[1. e4 e5] PASSED    [ 76%]
+tests/test_pgn.py::test_pgn_sintacticamente_invalido[[Event "Sin cierre] 1. e4 *] PASSED [ 79%]
+tests/test_pgn.py::test_pgn_sintacticamente_invalido[1. Nf9 e5 1-0] PASSED [ 81%]
+tests/test_pgn.py::test_pgn_sintacticamente_invalido[1. e4=Q e5 1-0] PASSED [ 83%]
+tests/test_pgn.py::test_pgn_result_incoherente PASSED                    [ 86%]
+tests/test_pgn.py::test_pgn_etiqueta_duplicada PASSED                    [ 88%]
+tests/test_pgn.py::test_pgn_falta_seven_tag_roster PASSED                [ 90%]
+tests/test_pgn.py::test_pgn_nag_fuera_de_rango PASSED                    [ 93%]
+tests/test_pgn.py::test_pgn_nag_fuera_de_rango_en_variante PASSED        [ 95%]
+tests/test_pgn.py::test_pgn_numeros_de_jugada_desordenados PASSED        [ 97%]
+tests/test_pgn.py::test_pgn_setup_sin_etiqueta_fen PASSED                [100%]
+
+============================= 43 passed in 0.34s ==============================

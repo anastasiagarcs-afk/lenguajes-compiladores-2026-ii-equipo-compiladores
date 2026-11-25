@@ -1,0 +1,7 @@
+=== CLI PGN valido (partida Fischer vs. Spassky 1992) ===
+$ C:\Users\Usuario\AppData\Local\Python\pythoncore-3.15-64\python.exe -m src.cli pgn tests/fixtures/fischer.pgn
+Codigo de salida: 0
+
+PGN valido en sintaxis: 1 partida(s)
+  partida 1: 16 jugadas SAN, resultado 1/2-1/2, 7 etiquetas
+Sin hallazgos semanticos

@@ -1,0 +1,13 @@
+=== CLI FEN valido en sintaxis pero con error semantico (al paso incoherente con turno) ===
+$ C:\Users\Usuario\AppData\Local\Python\pythoncore-3.15-64\python.exe -m src.cli fen rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e3 0 1
+Codigo de salida: 1
+
+FEN valido en sintaxis
+colocacion : rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR
+turno      : w
+enroques   : KQkq
+al paso    : e3
+medias     : 0
+jugada     : 1
+Hallazgos semanticos:
+  - Captura al paso en fila 3 solo es valida cuando el turno es de negras (b).

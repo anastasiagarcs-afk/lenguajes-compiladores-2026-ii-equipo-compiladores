@@ -1,0 +1,13 @@
+# Reto evaluado (Seccion 7.6): gramatica GBNF para restringir salidas LLM a jugadas SAN
+# Uso con llama.cpp: llama-cli -m modelo.gguf --grammar-file gramaticas/chess.gbnf -p "1. e4"
+
+root        ::= movetext
+movetext    ::= (move-number ". " move (" " move)? "\n")+
+move-number ::= [1-9] [0-9]?
+move        ::= (pawn | nonpawn | castle) [+#]?
+pawn        ::= [a-h] [2-7]
+              | [a-h] [18] "=" [QRBN]
+              | [a-h] "x" [a-h] [2-7]
+              | [a-h] "x" [a-h] [18] "=" [QRBN]
+nonpawn     ::= [KQRBN] [a-h]? [1-8]? "x"? [a-h] [1-8]
+castle      ::= "O-O" | "O-O-O"

@@ -1,0 +1,9 @@
+=== CLI FEN invalido en sintaxis (digitos adyacentes 44) ===
+$ C:\Users\Usuario\AppData\Local\Python\pythoncore-3.15-64\python.exe -m src.cli fen rnbqkbnr/pppppppp/44/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+Codigo de salida: 2
+
+Error de sintaxis en FEN (linea 1, columna 20): Unexpected token Token('D4', '4') at line 1, column 20.
+Expected one of: 
+	* PIECE
+Previous tokens: [Token('D4', '4')]
+
