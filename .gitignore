@@ -56,4 +56,8 @@ Actúa como un*.txt
 # --- VS Code: se comparte solo la config de IntelliSense para MSYS2 ---
 .vscode/*
 !.vscode/c_cpp_properties.json
+!TEMA2/evidencias/*.png
+!TEMA2/evidencias/*.jpg
+!TEMA2/informes/assets/*.png
+!TEMA2/informes/assets/*.jpg
 
