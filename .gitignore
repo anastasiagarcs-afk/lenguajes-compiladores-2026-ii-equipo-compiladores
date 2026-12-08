@@ -61,3 +61,8 @@ Actúa como un*.txt
 !TEMA2/informes/assets/*.png
 !TEMA2/informes/assets/*.jpg
 
+# --- Artefactos de compilación (Rust / Zig) ---
+target/
+zig-out/
+.zig-cache/
+
