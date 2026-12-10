@@ -45,5 +45,5 @@ Resultado Final f(2) = 2187
 
 --- RENDIMIENTO GENERACION n=100 (PYTHON) ---
 Tiempo en Python para generar n=100: 0.002791 segundos
-Nota: Python procesa nativamente enteros de precision arbitraria, evitando el overflow de C.
+
 
