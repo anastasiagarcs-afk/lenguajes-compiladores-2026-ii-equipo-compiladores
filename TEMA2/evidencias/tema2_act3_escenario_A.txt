@@ -1,0 +1,96 @@
+====================================================================
+AERIX - ejecucion de mision
+====================================================================
+Mision          : patrulla_perimetral
+Sentencias      : 17
+
+Bitacora (28 eventos):
+   1. motores armados
+   2. altitud 12.00 m
+   3. mision iniciada
+   4. posicion (5.00, 0.00, 12.00)
+   5. posicion (10.00, 0.00, 12.00)
+   6. posicion (15.00, 0.00, 12.00)
+   7. posicion (20.00, 0.00, 12.00)
+   8. posicion (25.00, 0.00, 12.00)
+   9. posicion (30.00, 0.00, 12.00)
+  10. obstaculo bajo el umbral: ascenso compensatorio
+  11. altitud 14.00 m
+  12. obstaculo bajo el umbral: ascenso compensatorio
+  13. altitud 16.00 m
+  14. posicion (35.00, 0.00, 16.00)
+  15. posicion (40.00, 0.00, 16.00)
+  16. posicion (45.00, 0.00, 16.00)
+  17. posicion (50.00, 0.00, 16.00)
+  18. obstaculo bajo el umbral: ascenso compensatorio
+  19. altitud 18.00 m
+  20. obstaculo bajo el umbral: ascenso compensatorio
+  21. altitud 20.00 m
+  22. posicion (55.00, 0.00, 20.00)
+  23. posicion (60.00, 0.00, 20.00)
+  24. bateria critica: se aborta la ruta
+  25. retorno a base activado
+  26. mision finalizada
+  27. aterrizaje seguro
+  28. motores desarmados
+
+Estado final:
+  posicion      : (52.00, 0.00, 0.00) m
+  orientacion   : 0.00 grados
+  bateria       : 9.60 %
+  temperatura   : 43.60 C
+  tiempo        : 17.00 s
+  motores       : desarmados
+  carga util    : no liberada
+
+Verificaciones:
+  [OK] motores desarmados al finalizar
+  [OK] altitud final en cero
+  [OK] bateria en rango
+
+Trayectoria (43 puntos):
+    t (s)     x (m)     y (m)     z (m)    bat %
+     0.00      0.00      0.00      0.00   100.00
+     0.00      0.00      0.00      0.00    99.50
+     0.00      0.00      0.00     12.00    86.50
+     0.00      5.00      0.00     12.00    85.75
+     1.00      5.00      0.00     12.00    82.75
+     1.00     10.00      0.00     12.00    82.00
+     2.00     10.00      0.00     12.00    79.00
+     2.00     15.00      0.00     12.00    78.25
+     3.00     15.00      0.00     12.00    75.25
+     3.00     20.00      0.00     12.00    74.50
+     4.00     20.00      0.00     12.00    71.50
+     4.00     25.00      0.00     12.00    70.75
+     5.00     25.00      0.00     12.00    67.75
+     5.00     30.00      0.00     12.00    67.00
+     5.00     30.00      0.00     12.00    66.70
+     5.00     30.00      0.00     14.00    63.70
+     6.00     30.00      0.00     14.00    60.70
+     6.00     30.00      0.00     14.00    60.40
+     6.00     30.00      0.00     16.00    57.40
+     7.00     30.00      0.00     16.00    54.40
+     8.00     30.00      0.00     16.00    51.40
+     8.00     35.00      0.00     16.00    50.65
+     9.00     35.00      0.00     16.00    47.65
+     9.00     40.00      0.00     16.00    46.90
+    10.00     40.00      0.00     16.00    43.90
+    10.00     45.00      0.00     16.00    43.15
+    11.00     45.00      0.00     16.00    40.15
+    11.00     50.00      0.00     16.00    39.40
+    11.00     50.00      0.00     16.00    39.10
+    11.00     50.00      0.00     18.00    36.10
+    12.00     50.00      0.00     18.00    33.10
+    12.00     50.00      0.00     18.00    32.80
+    12.00     50.00      0.00     20.00    29.80
+    13.00     50.00      0.00     20.00    26.80
+    14.00     50.00      0.00     20.00    23.80
+    14.00     55.00      0.00     20.00    23.05
+    15.00     55.00      0.00     20.00    20.05
+    15.00     60.00      0.00     20.00    19.30
+    16.00     60.00      0.00     20.00    16.30
+    16.00     60.00      0.00     20.00    15.80
+    17.00     52.00      0.00     20.00    11.60
+    17.00     52.00      0.00      0.00     9.60
+    17.00     52.00      0.00      0.00     9.60
+

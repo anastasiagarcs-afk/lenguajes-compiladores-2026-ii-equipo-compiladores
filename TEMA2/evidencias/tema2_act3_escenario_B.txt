@@ -1,0 +1,48 @@
+====================================================================
+AERIX - ejecucion de mision
+====================================================================
+Mision          : entrega_en_destino
+Sentencias      : 19
+
+Bitacora (13 eventos):
+   1. motores armados
+   2. altitud 15.00 m
+   3. despegue autorizado
+   4. yaw 0.0 grados
+   5. posicion (120.00, 80.00, 15.00)
+   6. carga util liberada
+   7. carga liberada en el destino
+   8. posicion (40.00, 140.00, 15.00)
+   9. avanzando al siguiente punto de control
+  10. entrega completada
+  11. aterrizaje en zona segura
+  12. aterrizaje seguro
+  13. motores desarmados
+
+Estado final:
+  posicion      : (40.00, 140.00, 0.00) m
+  orientacion   : 0.00 grados
+  bateria       : 37.67 %
+  temperatura   : 31.60 C
+  tiempo        : 2.00 s
+  motores       : desarmados
+  carga util    : liberada
+
+Verificaciones:
+  [OK] motores desarmados al finalizar
+  [OK] altitud final en cero
+  [OK] bateria en rango
+
+Trayectoria (10 puntos):
+    t (s)     x (m)     y (m)     z (m)    bat %
+     0.00      0.00      0.00      0.00   100.00
+     0.00      0.00      0.00      0.00    99.50
+     0.00      0.00      0.00     15.00    83.50
+     0.00      0.00      0.00     15.00    83.30
+     0.00    120.00     80.00     15.00    61.67
+     2.00    120.00     80.00     15.00    55.67
+     2.00    120.00     80.00     15.00    54.67
+     2.00     40.00    140.00     15.00    39.67
+     2.00     40.00    140.00      0.00    37.67
+     2.00     40.00    140.00      0.00    37.67
+

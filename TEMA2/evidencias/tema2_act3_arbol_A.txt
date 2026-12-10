@@ -1,0 +1,146 @@
+====================================================================
+AERIX - ejecucion de mision
+====================================================================
+Mision          : patrulla_perimetral
+Sentencias      : 17
+
+Bitacora (28 eventos):
+   1. motores armados
+   2. altitud 12.00 m
+   3. mision iniciada
+   4. posicion (5.00, 0.00, 12.00)
+   5. posicion (10.00, 0.00, 12.00)
+   6. posicion (15.00, 0.00, 12.00)
+   7. posicion (20.00, 0.00, 12.00)
+   8. posicion (25.00, 0.00, 12.00)
+   9. posicion (30.00, 0.00, 12.00)
+  10. obstaculo bajo el umbral: ascenso compensatorio
+  11. altitud 14.00 m
+  12. obstaculo bajo el umbral: ascenso compensatorio
+  13. altitud 16.00 m
+  14. posicion (35.00, 0.00, 16.00)
+  15. posicion (40.00, 0.00, 16.00)
+  16. posicion (45.00, 0.00, 16.00)
+  17. posicion (50.00, 0.00, 16.00)
+  18. obstaculo bajo el umbral: ascenso compensatorio
+  19. altitud 18.00 m
+  20. obstaculo bajo el umbral: ascenso compensatorio
+  21. altitud 20.00 m
+  22. posicion (55.00, 0.00, 20.00)
+  23. posicion (60.00, 0.00, 20.00)
+  24. bateria critica: se aborta la ruta
+  25. retorno a base activado
+  26. mision finalizada
+  27. aterrizaje seguro
+  28. motores desarmados
+
+Estado final:
+  posicion      : (52.00, 0.00, 0.00) m
+  orientacion   : 0.00 grados
+  bateria       : 9.60 %
+  temperatura   : 43.60 C
+  tiempo        : 17.00 s
+  motores       : desarmados
+  carga util    : no liberada
+
+Verificaciones:
+  [OK] motores desarmados al finalizar
+  [OK] altitud final en cero
+  [OK] bateria en rango
+
+Arbol sintactico:
+Mision(patrulla_perimetral)
+├── Declaracion(constante umbral_obstaculo)
+│   └── Numero(3.5 m)
+├── Declaracion(constante bateria_critica)
+│   └── Numero(18 %)
+├── Declaracion(constante temperatura_maxima)
+│   └── Numero(60 °C)
+├── Declaracion(constante ascenso_evasion)
+│   └── Numero(2 m)
+├── Declaracion(constante paso_patrulla)
+│   └── Numero(5 m)
+├── Declaracion(constante altitud_objetivo)
+│   └── Numero(12 m)
+├── Declaracion(constante limite_ciclos)
+│   └── Numero(20)
+├── Declaracion(variable mision_activa)
+│   └── Booleano(verdadero)
+├── Declaracion(variable ciclos)
+│   └── Numero(0)
+├── Declaracion(variable evasiones)
+│   └── Numero(0)
+├── Accion(armar_motores)
+├── Accion(despegar)
+│   └── Identificador(altitud_objetivo)
+├── Accion(registrar_evento)
+│   └── Cadena("mision iniciada")
+├── Mientras
+│   ├── Binario(y)
+│   │   ├── Identificador(mision_activa)
+│   │   └── Binario(<)
+│   │       ├── Identificador(ciclos)
+│   │       └── Identificador(limite_ciclos)
+│   ├── Si
+│   │   ├── Rama
+│   │   │   ├── Binario(<)
+│   │   │   │   ├── Sensor(leer_bateria)
+│   │   │   │   └── Identificador(bateria_critica)
+│   │   │   ├── Asignacion(mision_activa)
+│   │   │   │   └── Booleano(falso)
+│   │   │   ├── Accion(registrar_evento)
+│   │   │   │   └── Cadena("bateria critica: se aborta la ruta")
+│   │   │   └── Accion(activar_retorno_base)
+│   │   ├── Rama
+│   │   │   ├── Binario(>)
+│   │   │   │   ├── Sensor(leer_temperatura)
+│   │   │   │   └── Identificador(temperatura_maxima)
+│   │   │   ├── Asignacion(mision_activa)
+│   │   │   │   └── Booleano(falso)
+│   │   │   └── Accion(registrar_evento)
+│   │   │       └── Cadena("pack sobrecalentado: aterrizaje inmediato")
+│   │   └── Sino
+│   │       ├── Accion(mover_a)
+│   │       │   ├── Binario(+)
+│   │       │   │   ├── Sensor(leer_x)
+│   │       │   │   └── Identificador(paso_patrulla)
+│   │       │   ├── Sensor(leer_y)
+│   │       │   └── Sensor(leer_altitud)
+│   │       ├── Mientras
+│   │       │   ├── Binario(<)
+│   │       │   │   ├── Sensor(distancia_obstaculo)
+│   │       │   │   └── Identificador(umbral_obstaculo)
+│   │       │   ├── Accion(mantener_posicion)
+│   │       │   ├── Asignacion(evasiones)
+│   │       │   │   └── Binario(+)
+│   │       │   │       ├── Identificador(evasiones)
+│   │       │   │       └── Numero(1)
+│   │       │   ├── Accion(registrar_evento)
+│   │       │   │   └── Cadena("obstaculo bajo el umbral: ascenso compensatorio")
+│   │       │   ├── Accion(despegar)
+│   │       │   │   └── Binario(+)
+│   │       │   │       ├── Sensor(leer_altitud)
+│   │       │   │       └── Identificador(ascenso_evasion)
+│   │       │   └── Accion(esperar)
+│   │       │       └── Numero(1 s)
+│   │       └── Si
+│   │           └── Rama
+│   │               ├── Binario(<)
+│   │               │   ├── Sensor(distancia_obstaculo)
+│   │               │   └── Identificador(umbral_obstaculo)
+│   │               ├── Asignacion(mision_activa)
+│   │               │   └── Booleano(falso)
+│   │               ├── Accion(registrar_evento)
+│   │               │   └── Cadena("obstaculo persistente: retorno a base")
+│   │               └── Accion(activar_retorno_base)
+│   ├── Asignacion(ciclos)
+│   │   └── Binario(+)
+│   │       ├── Identificador(ciclos)
+│   │       └── Numero(1)
+│   └── Accion(esperar)
+│       └── Numero(1 s)
+├── Accion(registrar_evento)
+│   └── Cadena("mision finalizada")
+├── Accion(aterrizar_seguro)
+└── Accion(desarmar_motores)
+
