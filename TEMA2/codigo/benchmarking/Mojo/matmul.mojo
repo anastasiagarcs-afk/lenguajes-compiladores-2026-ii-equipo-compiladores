@@ -1,6 +1,6 @@
-from time import perf_counter_ns
+from std.time import perf_counter_ns
 
-fn multiplicar_matrices(n: Int) -> Float64:
+def multiplicar_matrices(n: Int) -> Float64:
     var total = n * n
     var a = List[Float64](capacity=total)
     var b = List[Float64](capacity=total)
@@ -24,7 +24,7 @@ fn multiplicar_matrices(n: Int) -> Float64:
         suma += c[idx]
     return suma
 
-fn main():
+def main():
     var n = 400
     var inicio = perf_counter_ns()
     var suma = multiplicar_matrices(n)

@@ -1,38 +1,38 @@
 # run_benchmarks.ps1
-# Orquestador de benchmarks del Tema 2: invoca cada implementacion y dejara
+# Orquestador de benchmarks del Tema 2: invoca cada implementacion y deja
 # registrado tiempo/memoria en resultados/. No contiene logica de algoritmos.
 
 $ErrorActionPreference = "Continue"
 $Base = Split-Path -Parent $MyInvocation.MyCommand.Path
+$Rscript = "C:\Program Files\R\R-4.6.2\bin\Rscript.exe"
 
 Write-Output "== Benchmarking multi-lenguaje (Tema 2) =="
 
 # --- Python ---
 Write-Output "[Python]"
-# TODO: medir tiempo y memoria
-python "$Base\Python\main.py"
+python "$Base\Python\matmul.py"
 
 # --- JavaScript ---
 Write-Output "[JavaScript]"
-# TODO: medir tiempo y memoria
-node "$Base\JavaScript\main.js"
+node "$Base\JavaScript\matmul.js"
 
 # --- R ---
 Write-Output "[R]"
-# TODO: medir tiempo y memoria
-Rscript "$Base\R\main.R"
+if (Test-Path $Rscript) {
+    & $Rscript "$Base\R\matmul.R"
+} else {
+    Rscript "$Base\R\matmul.R"
+}
 
 # --- Rust ---
 Write-Output "[Rust]"
-# TODO: medir tiempo y memoria
 Push-Location "$Base\Rust"
 cargo run --release
 Pop-Location
 
 # --- Zig ---
 Write-Output "[Zig]"
-# TODO: medir tiempo y memoria
-zig run "$Base\Zig\main.zig"
+zig run -O ReleaseFast "$Base\Zig\matmul.zig"
 
 # --- Mojo (via Docker) ---
 Write-Output "[Mojo]"

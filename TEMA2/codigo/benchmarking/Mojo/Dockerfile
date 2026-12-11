@@ -8,6 +8,6 @@ RUN pip install --no-cache-dir mojo==1.2.0 \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
-COPY main.mojo .
+COPY matmul.mojo .
 
-CMD ["mojo", "main.mojo"]
+CMD ["mojo", "matmul.mojo"]
