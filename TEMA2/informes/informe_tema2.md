@@ -429,10 +429,10 @@ En el plano del diseño de lenguajes, la Actividad III demostró que un DSL pued
 
 | Integrante | Contribuciones |
 | --- | --- |
-| Fabiola García | Setup inicial, Act I (Teoría), Act II (Código Python, R, JavaScript y redacción del informe). |
-| Ana Orellana | Act II (Código Rust, Zig, Mojo, ejecución de benchmarks y Tabla de resultados). |
-| Elianny Avila | Act III (Especificaciones del DSL, lógica, codificación de Escenarios A/B y módulo Lexer). |
-| César Velásquez | Act III (Parser, Evaluador, Simulador principal y simulación 3D). |
+| Fabiola García | Setup inicial (README, Docker y scripts de automatización), Act I (marco teórico), Act II (código Python, R y JavaScript), revisión editorial del informe. |
+| Ana Orellana | Act II (código Rust, Zig y Mojo, ejecución de benchmarks, tabla de resultados y especificaciones del hardware), redacción e integración del informe. |
+| Elianny Ávila | Act III (especificaciones léxica y sintáctica, gramática, escenarios A y B, analizador léxico). |
+| César Velásquez | Act III (AST, parser, evaluador, simulador, CLI, visualización 3D, capítulo 2.3 y evidencias). |
 
 # **Referencias**
 
