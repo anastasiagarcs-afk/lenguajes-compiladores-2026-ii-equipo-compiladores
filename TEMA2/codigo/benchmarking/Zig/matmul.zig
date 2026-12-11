@@ -33,18 +33,24 @@ pub fn main() !void {
     const allocator = std.heap.page_allocator;
     const n: usize = 400;
 
-    const inicio = std.time.nanoTimestamp();
+    var threaded: std.Io.Threaded = .init(allocator, .{});
+    defer threaded.deinit();
+    const io = threaded.io();
+
+    const inicio = std.Io.Clock.now(.awake, io);
     const resultado = try multiplicarMatrices(allocator, n);
     defer allocator.free(resultado);
-    const fin = std.time.nanoTimestamp();
+    const fin = std.Io.Clock.now(.awake, io);
 
     var suma: f64 = 0.0;
     for (resultado) |val| {
         suma += val;
     }
 
-    const tiempo_ms = @as(f64, @floatFromInt(fin - inicio)) / 1_000_000.0;
-    const stdout = std.io.getStdOut().writer();
-    try stdout.print("Checksum: {d:.2}\n", .{suma});
-    try stdout.print("Tiempo (ms): {d:.2}\n", .{tiempo_ms});
+    const tiempo_ms = @as(f64, @floatFromInt(fin.nanoseconds - inicio.nanoseconds)) / 1_000_000.0;
+    var stdout_buf: [256]u8 = undefined;
+    var stdout = std.Io.File.stdout().writer(io, &stdout_buf);
+    try stdout.interface.print("Checksum: {d:.2}\n", .{suma});
+    try stdout.interface.print("Tiempo (ms): {d:.2}\n", .{tiempo_ms});
+    try stdout.interface.flush();
 }

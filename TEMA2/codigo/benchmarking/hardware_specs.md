@@ -8,11 +8,11 @@
 
 | Componente | Detalle |
 |---|---|
-| CPU | <!-- Completar: fabricante, modelo, núcleos/hilos, frecuencia --> |
-| RAM | <!-- Completar: capacidad y tipo (p. ej. 16 GB DDR4) --> |
-| Sistema Operativo | <!-- Completar: p. ej. Windows 11 Pro 64-bit --> |
-| Almacenamiento | <!-- Completar: tipo (SSD/HDD) y capacidad --> |
-| GPU | <!-- Completar o indicar "No aplica" --> |
+| CPU | Intel Core i5-7500T @ 2.70 GHz — 4 núcleos / 4 hilos |
+| RAM | 12 GB (12 598 788 096 bytes) |
+| Sistema Operativo | Microsoft Windows 10 Pro 64-bit (10.0.19045) |
+| Almacenamiento | SSD NVMe M.2 256 GB (addlink PCIe G3x4) + HDD 500 GB (ST500LM021) |
+| GPU | Intel HD Graphics 630 (integrada) |
 
 ## Versiones de los toolchains (detectadas automáticamente)
 
@@ -20,10 +20,10 @@
 |---|---|---|---|
 | Python | 3.14.5 | CPython + pip | Instalación previa |
 | Node.js | v24.15.0 | npm 11.12.1 | Instalación previa (JavaScript) |
-| Rust | 1.100.1 | rustup 1.29.3 (toolchain stable) | `%USERPROFILE%\.cargo` |
-| R | 4.6.2 | R for Windows (Rscript) | vía winget (`RProject.R`) |
+| Rust | 1.100.1 | rustup 1.29.3 (toolchain stable, MSVC) | `%USERPROFILE%\.cargo`; linker de Visual Studio Build Tools 2022 |
+| R | 4.6.2 | R for Windows (Rscript) | vía winget (`RProject.R`); `C:\Program Files\R\R-4.6.2\bin\Rscript.exe` |
 | Zig | 0.17.1 | Zig toolchain | `%LOCALAPPDATA%\Programs\zig` |
-| Mojo | No instalado | Requiere WSL o Linux (ver `TEMA2/README.md`) | Pendiente |
+| Mojo | 1.2.0 | Docker Desktop (imagen `python:3.12-slim-bookworm` + `pip install mojo==1.2.0`) | Solo Linux; se ejecuta vía contenedor |
 
 ## Notas metodológicas
 
@@ -31,3 +31,17 @@
   plano, número de repeticiones de cada medición y tratamiento de valores atípicos.
 - Si un lenguaje se ejecuta bajo WSL/Docker (p. ej. Mojo), indicarlo en la columna
   "Mecanismo de Ejecución y Compilación" de `resultados/tabla_benchmarking.md`.
+
+Condiciones de la corrida registrada:
+
+- 5 repeticiones por lenguaje; se reporta el promedio aritmético del tiempo cronometrado
+  internamente por cada programa y el pico de memoria del proceso.
+- Memoria pico: *Peak Working Set* vía `GetProcessMemoryInfo` (Windows) para R, Python,
+  JavaScript, Rust y Zig; *Maximum resident set size* de `/usr/bin/time -v` para Mojo.
+- En R el cálculo ocurre en el proceso hijo de `Rscript`; se siguió ese proceso para medir
+  el pico. En Mojo se descartó la primera corrida en frío (compilación del módulo dentro
+  del contenedor) y se promediaron las cuatro restantes.
+- Zig se compiló una sola vez con `-O ReleaseFast` y se ejecutó el binario nativo;
+  Rust se compiló en perfil `--release`.
+- Todos los programas imprimen el mismo checksum (1 051 200 000.00), lo que confirma
+  equivalencia numérica del algoritmo entre lenguajes.
