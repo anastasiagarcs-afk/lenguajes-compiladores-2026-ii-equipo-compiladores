@@ -425,6 +425,15 @@ Los resultados empíricos del benchmarking confirman que el mecanismo de ejecuci
 
 En el plano del diseño de lenguajes, la Actividad III demostró que un DSL puede capturar el vocabulario del dominio y a la vez imponer garantías de seguridad verificables antes de la ejecución. AERIX tradujo los cinco subsistemas del dron en primitivas explícitas, incorporó unidades de medida en los literales para detectar errores dimensionales en tiempo de análisis y validó su gramática con dos programas operativos ejecutados por un intérprete propio. La experiencia confirma que acotar el dominio reduce la ambigüedad y permite que las verificaciones semánticas —batería en rango, motores desarmados, altitud final cero— se realicen de forma automática, algo imposible de garantizar con un lenguaje de propósito general sin instrumentación adicional.
 
+# **4\. Distribución de contribuciones**
+
+| Integrante | Contribuciones |
+| --- | --- |
+| Fabiola García | Setup inicial, Act I (Teoría), Act II (Código Python, R, JavaScript y redacción del informe). |
+| Ana Orellana | Act II (Código Rust, Zig, Mojo, ejecución de benchmarks y Tabla de resultados). |
+| Elianny Avila | Act III (Especificaciones del DSL, lógica, codificación de Escenarios A/B y módulo Lexer). |
+| César Velásquez | Act III (Parser, Evaluador, Simulador principal y simulación 3D). |
+
 # **Referencias**
 
 Aho, A. V., Lam, M. S., Sethi, R., & Ullman, J. D. (2006). *Compilers: Principles, techniques, and tools* (2.ª ed.). Pearson Addison-Wesley.
