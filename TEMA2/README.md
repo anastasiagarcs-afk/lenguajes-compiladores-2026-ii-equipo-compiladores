@@ -76,7 +76,7 @@ y servirá para registrar tiempo y memoria en
 - `evidencias/` — evidencias (capturas, salidas, registros), sin videos pesados.
 - `informes/` — informe en normas APA
   (ver [`docs/plantilla_informe_APA.md`](../docs/plantilla_informe_APA.md)).
-  - `informes/informe_tema2.md` — informe principal (redacción pendiente)
+  - `informes/informe_tema2.pdf` — informe final en PDF (normas APA), se incorpora al cierre
   - `informes/assets/` — diagramas e imágenes del informe
 - `defensa/` — material de defensa (los `.pptx`/`.docx` no se suben al repositorio).
 - `enlace_drive.txt` — enlace al video de defensa del producto en Google Drive.

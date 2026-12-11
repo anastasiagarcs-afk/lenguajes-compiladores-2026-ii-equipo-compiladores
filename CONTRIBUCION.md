@@ -1,10 +1,11 @@
 # Contribuciones del equipo
 
-La distribución de responsabilidades del Equipo de Compiladores 2026-II para el
-Tema 2 se mantiene en un único lugar: la sección 4 del informe consolidado.
+Distribución de responsabilidades del Equipo de Compiladores 2026-II para el
+Tema 2. La misma tabla aparece en la sección 4 del informe final en PDF.
 
-→ [`TEMA2/informes/informe_tema2.md`](TEMA2/informes/informe_tema2.md), sección
-**4. Distribución de contribuciones**
-
-Se dejó así para que la tabla no se desincronice: cualquier cambio se hace una
-sola vez, en el informe.
+| Integrante | Contribuciones |
+| --- | --- |
+| Fabiola García | Setup inicial (README, Docker y scripts de automatización), Act I (marco teórico), Act II (código Python, R y JavaScript), revisión editorial del informe. |
+| Ana Orellana | Act II (código Rust, Zig y Mojo, ejecución de benchmarks, tabla de resultados y especificaciones del hardware), redacción e integración del informe. |
+| Elianny Ávila | Act III (especificaciones léxica y sintáctica, gramática, escenarios A y B, analizador léxico). |
+| César Velásquez | Act III (AST, parser, evaluador, simulador, CLI, visualización 3D, capítulo 2.3 y evidencias). |
